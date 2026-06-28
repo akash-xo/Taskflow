@@ -1,0 +1,1146 @@
+/* ===== Root CSS Variables ===== */
+/* Defines color palettes, shadows, fonts, transitions, and layout sizes */
+:root {
+  --bg-color: #ffffff;
+  --bg-alt: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --accent: #10b981;
+  --border: #e2e8f0;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --max-width: 1200px;
+  --header-height: 80px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Dark Theme Variables ===== */
+/* Changes variable values to dark mode equivalents when dark-theme class is active */
+.dark-theme {
+  --bg-color: #0b0f19;
+  --bg-alt: #111827;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #1e293b;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Global Reset ===== */
+/* Resets margins, padding, and box-sizing to ensure consistent sizing across browsers */
+*, *::before, *::after {
+  box-sizing: border-box; /* Includes border and padding within the element's total width and height */
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Base Styles ===== */
+/* Sets the base font, scroll behavior, background colors, and typography formatting */
+html {
+  scroll-behavior: smooth; /* Enables smooth scrolling when clicking navigation links */
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-normal), color var(--transition-normal); /* Smoothly animates theme shifts */
+  overflow-x: hidden; /* Prevents horizontal scrollbars */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none; /* Removes underline styling from links */
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+ul, ol {
+  list-style: none; /* Removes list bullet points */
+}
+
+img, svg {
+  display: block; /* Removes baseline spacing gap */
+  max-width: 100%; /* Ensures images scale down inside small screens */
+}
+
+/* ===== Layout Utilities ===== */
+/* Reusable styling classes for margins, grid layouts, alignment, and flexbox structures */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto; /* Centers the container on the screen */
+  padding: 0 1.5rem;
+}
+
+.section-padding {
+  padding: 6rem 0; /* Adds large spacing on top and bottom of sections */
+}
+
+.text-center { text-align: center; } /* Centers text horizontally */
+.flex { display: flex; } /* Places child items in a flex row or column layout */
+.grid { display: grid; } /* Enables CSS Grid layout for complex multi-column/row designs */
+.items-center { align-items: center; } /* Centers child items vertically */
+.justify-center { justify-content: center; } /* Centers child items horizontally */
+.justify-between { justify-content: space-between; } /* Pushes child items apart with space between them */
+.gap-1 { gap: 0.25rem; } /* Adds a small 0.25rem spacing between grid/flex items */
+.gap-2 { gap: 0.5rem; } /* Adds a 0.5rem spacing between grid/flex items */
+.gap-4 { gap: 1rem; } /* Adds a 1rem spacing between grid/flex items */
+.gap-6 { gap: 1.5rem; } /* Adds a 1.5rem spacing between grid/flex items */
+.gap-8 { gap: 2rem; } /* Adds a 2rem spacing between grid/flex items */
+
+/* ===== Button Styles ===== */
+/* Styles for common buttons used across the website */
+.btn {
+  display: inline-flex; /* Places icon and text in a row layout inside button */
+  align-items: center; /* Centers items vertically inside button */
+  justify-content: center; /* Centers items horizontally inside button */
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md); /* Rounds the corners of the button */
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer; /* Displays pointer hand cursor on hover */
+  border: 1px solid transparent;
+  transition: all var(--transition-normal); /* Smoothly animates button hover shifts */
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary); /* Displays outline when keyboard focused */
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-md); /* Adds a small shadow depth below button */
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px); /* Moves button up slightly on hover */
+  box-shadow: var(--shadow-lg); /* Darkens and enlarges shadow depth on hover */
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ===== Glassmorphism Style ===== */
+/* Adds frosted glass background effect with thin border */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px); /* Blurs the background behind this element */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ===== Navigation Header ===== */
+/* Style rules for the top website navigation header */
+.header {
+  position: fixed; /* Keeps the element in a fixed position on screen even when scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 1000; /* Places header above all other content */
+  -webkit-user-select: none; /* Prevents text selection on webkit browsers */
+  user-select: none; /* Prevents text selection in header */
+  transition: all var(--transition-normal);
+}
+
+.header-inner {
+  height: 100%;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-links ul {
+  list-style: none;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative; /* Anchor point for hover slide border indicator */
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute; /* Positions line absolute relative to nav-link parent */
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary);
+  transition: width var(--transition-normal); /* Animates slide line expansion */
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  background-color: var(--bg-alt);
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Mobile-only auth buttons block hidden on desktop */
+.mobile-nav {
+  display: none; /* Hidden by default; shown inside mobile menu via responsive.css */
+}
+/* ===== Hero Section ===== */
+/* Styling rules for the main landing presentation page area */
+.hero {
+  position: relative; /* Reference anchor for decorative absolute background blobs */
+  min-height: 100vh; /* Expands hero height to fill full browser window height */
+  display: flex; /* Enables flex container layout */
+  align-items: center; /* Centers child content vertically */
+  padding-top: calc(var(--header-height) + 4rem);
+  padding-bottom: 4rem;
+  overflow: hidden; /* Clips any decorative elements extending past screen boundary */
+}
+
+.hero-bg {
+  position: absolute; /* Positions background container behind main layout layer */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1; /* Places container below hero content */
+}
+
+.blob {
+  position: absolute; /* Positions decorative blobs absolute in background */
+  border-radius: 50%;
+  filter: blur(80px); /* Softens blob edges into ambient glowing gradients */
+  opacity: 0.5;
+  animation: float 10s infinite alternate ease-in-out; /* Loops floating keyframe animation */
+}
+
+.blob-1 {
+  top: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: linear-gradient(135deg, var(--primary) 0%, transparent 100%);
+}
+
+.blob-2 {
+  bottom: -20%;
+  left: -10%;
+  width: 40vw;
+  height: 40vw;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+  animation-delay: -5s;
+}
+
+/* Floating animation keyframes */
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5%, 5%) scale(1.1); }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; /* Clips gradient overlay style inside character paths */
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+
+.hero-illustration {
+  margin: 4rem auto;
+  max-width: 900px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: slideUpFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(40px); /* Displaces card downward initially for animation entrance */
+}
+
+/* Entrance reveal animation keyframes */
+@keyframes slideUpFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mockup-header {
+  padding: 1rem;
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.mockup-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+.dot.red { background-color: #ef4444; }
+.dot.yellow { background-color: #f59e0b; }
+.dot.green { background-color: #10b981; }
+
+.mockup-url {
+  flex: 1;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.mockup-body {
+  height: auto;
+  min-height: 400px;
+}
+
+.mockup-sidebar {
+  width: 200px;
+  padding: 1rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column; /* Arranges layout cards in a vertical stack */
+  gap: 1rem;
+}
+
+.sidebar-title{
+    margin-bottom:20px;
+    font-size:18px;
+    font-weight:600;
+    color: var(--text-primary);
+}
+
+.sidebar-item{
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:14px;
+    color: var(--text-secondary);
+}
+
+.sidebar-item.active{
+    background: var(--primary);
+    color: #ffffff; /* White text remains readable on primary background */
+}
+
+.sidebar-item:hover{
+    background: var(--bg-alt);
+    color: var(--primary); 
+}
+
+.mockup-main {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--bg-color);
+}
+
+.mockup-top-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.m-card{
+    background: var(--bg-alt);
+    padding:18px;
+    border-radius:14px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.m-card h5{
+    font-size:13px;
+    color: var(--text-muted);
+    margin-bottom:8px;
+}
+
+.m-card h2{
+    margin:0;
+    font-size:28px;
+    color: var(--primary);
+}
+
+.m-card p{
+    margin-top:6px;
+    font-size:12px;
+    color: var(--text-muted);
+}
+
+.task-section{
+    background: var(--card-bg);
+    padding:18px;
+    border-radius:14px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.task-section h4{
+    margin-bottom:15px;
+    color: var(--text-primary);
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.task:last-child{
+    border-bottom:none;
+}
+
+.task p{
+    margin:0;
+    font-size:14px;
+    color: var(--text-secondary);
+}
+
+/* ===== Hero Statistics ===== */
+/* Styling rules for numerical stats list inside hero header */
+.hero-stats {
+  grid-template-columns: repeat(3, 1fr); /* Divides grid layout into 3 columns */
+  max-width: 800px;
+  margin: 0 auto 4rem;
+}
+
+.stat-card {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-fast);
+}
+.stat-card:hover {
+  transform: translateY(-4px); /* Shifts card up on hover */
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.trusted-logos {
+  margin-top: 1.5rem;
+  flex-wrap: wrap; /* Allows logos to wrap on small screens */
+  opacity: 0.6;
+}
+.t-logo {
+  transition: opacity var(--transition-fast);
+}
+.t-logo:hover {
+  opacity: 1;
+}
+
+/* ===== Section Header Layout ===== */
+/* Reusable class for formatting section headings */
+.section-header {
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+}
+
+.bg-alt {
+  background-color: var(--bg-alt);
+}
+
+/* ===== Features Grid Section ===== */
+/* Styles for grid item feature list cards */
+.features-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Automatically flows cards to new row as width wraps */
+}
+
+.feature-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px); /* Raises card on hover */
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(79, 70, 229, 0.3);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition-normal);
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(-5deg); /* Zooms and tilts icon slightly on hover */
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-desc {
+  color: var(--text-secondary);
+}
+
+/* ===== Why Us Section ===== */
+/* Styles for team advantages and progress bars */
+.why-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.adv-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevents circles from compressing when container narrows */
+}
+
+.adv-item h4 {
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background-color: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 3px;
+  width: 0; 
+  transition: width 1s ease-out; /* Animates width progress load bar */
+}
+
+.timeline-container {
+  position: relative;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.t-line {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 2px;
+  height: 100%;
+  background-color: var(--border);
+}
+
+.t-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.t-dot {
+  position: absolute;
+  left: -24px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  border: 2px solid var(--border);
+  z-index: 1;
+}
+
+.t-dot.t-active {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.t-content {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.t-time {
+  font-size: 0.85rem;
+}
+
+.opacity-50 {
+  opacity: 0.5; /* Makes background items slightly translucent */
+}
+/* ===== Pricing Cards Section ===== */
+/* Styles for grid pricing options */
+.pricing-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Spreads cards dynamically */
+  align-items: center;
+}
+
+.pricing-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px); /* Raises card on hover */
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary); /* Highlights the border on hover */
+}
+
+.pricing-card.popular {
+  border: 2px solid var(--primary); /* Adds prominent outline to popular option */
+  transform: scale(1.05); /* Enlarges popular card slightly */
+  box-shadow: var(--shadow-md);
+  z-index: 1; /* Keeps card in front of surrounding containers */
+}
+
+.pricing-card.popular:hover {
+  transform: scale(1.05) translateY(-8px); /* Keeps scale magnification during hover raise */
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%); /* Centers the badge horizontally */
+  background-color: var(--primary);
+  color: white;
+  padding: 0.25rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pricing-tier {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-price {
+  font-size: 3rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin-bottom: 1rem;
+}
+
+.pricing-price span {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.pricing-desc {
+  margin-bottom: 2rem;
+  min-height: 48px;
+}
+
+.pricing-features {
+  flex: 1; /* Pushes card footer button to align at bottom of card */
+  margin-bottom: 2rem;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.pricing-features li svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.mt-4 { margin-top: 1.5rem; }
+
+/* ===== Testimonials Slider ===== */
+/* Styles for reviews display slider layout */
+.testimonial-slider-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden; /* Clips slides outside container visible box */
+}
+
+.testimonial-slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out; /* Smooth transition slider sweep */
+}
+
+.testimonial-slide {
+  min-width: 100%; /* Forces each slide to fill full viewport slider width */
+  padding: 0 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none; /* Prevents hover/clicks on inactive slides */
+}
+
+.testimonial-slide.active {
+  opacity: 1;
+  pointer-events: auto; /* Restores click functionality for active slide */
+}
+
+.text-warning { color: #f59e0b; }
+
+.testimonial-text {
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.bg-primary { background-color: var(--primary); }
+.text-white { color: white; }
+.bg-accent { background-color: var(--accent); }
+
+.slider-btn {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.slider-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--border);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.slider-dots .dot.active {
+  background-color: var(--primary);
+}
+
+/* ===== Blog Section ===== */
+/* Styles for grid container and blog entry cards */
+.blog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.blog-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-color);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.blog-img-placeholder {
+  height: 180px;
+  background: linear-gradient(135deg, var(--bg-alt), var(--border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.blog-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Truncates title to maximum 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-excerpt {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Truncates body paragraph excerpt text to 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.blog-meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.blog-link {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Loading status loading spinner styling */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite; /* Loops rotation animation */
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.flex-column { flex-direction: column; }
+
+/* ===== Contact Form Info Icons & Input Controls ===== */
+/* Styling rules for form details inputs and error handling */
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.form-control {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-control.invalid {
+  border-color: #ef4444; /* Highlights error red if input fails validation */
+}
+
+.form-control.valid {
+  border-color: var(--accent); /* Highlights validation green if input is valid */
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 0.75rem;
+  display: none; /* Kept hidden until toggled visible by script validation */
+}
+
+.form-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--accent);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+/* ===== Footer & Quick Links ===== */
+/* Style rules for bottom area copyright links and back-to-top buttons */
+.footer {
+  -webkit-user-select: none; /* Prevents text selection on webkit browsers */
+  user-select: none; /* Prevents text selection in footer */
+}
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.text-sm { font-size: 0.875rem; }
+
+.social-icons a {
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.social-icons a:hover {
+  color: var(--primary);
+}
+
+.back-to-top {
+  position: fixed; /* Keeps button fixed on screen viewport */
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden; /* Hides pointer hover interactions until visible is active */
+  transform: translateY(20px);
+  transition: all var(--transition-normal);
+  z-index: 99;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0); /* Restores button translation to standard position */
+}
+
+.back-to-top:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-4px);
+}
+.nav-link.active {
+  color: var(--text-primary);
+}
+.nav-link.active::after {
+  width: 100%;
+}
+.header.scrolled {
+  box-shadow: var(--shadow-md);
+}
+.w-100 { width: 100%; }
+.blog-img-placeholder {
+  position: relative;
+}
+.blog-category-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.blog-read-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.blog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+.blog-link:hover {
+  gap: 0.5rem;
+  color: var(--primary-hover);
+}
+.blog-card a {
+  color: inherit;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.m-card, .m-line {
+  background: linear-gradient(
+    90deg,
+    var(--bg-alt) 25%,
+    var(--border) 50%,
+    var(--bg-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.0625rem;
+}
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-left { text-align: left; }
+.form-control.w-100,
+.btn.w-100 {
+  width: 100%;
+}
+.newsletter-form .form-control {
+  flex: 1;
+  min-width: 0;
+}

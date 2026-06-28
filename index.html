@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> TaskFlow </title>
+    <meta name="description" content="TaskFlow is the productivity platform for high-performing teams. Manage projects, automate processes, and collaborate seamlessly in one beautiful workspace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!--Header-->
+    <header class="header glass" id="header">
+        <div class="container flex justify-between items-center header-inner">
+            <a class="logo flex items-center gap-2" aria-label="TaskFlow Home">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="10" width="12" height="20" rx="4" fill="var(--primary)"/>
+                    <rect x="18" y="2" width="12" height="28" rx="4" fill="var(--accent)"/>
+                    <rect x="2" y="2" width="12" height="6" rx="3" fill="var(--text-muted)"/>
+                </svg>
+                <span class="logo-text">TaskFlow</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav-links" id="nav-links">
+                <ul class="flex items-center gap-6">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            
+                <!-- Mobile Buttons -->
+                <div class="mobile-nav">
+                    <a href="#" class="btn btn-outline">Login</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+            </nav>
+            <div class="header-actions flex items-center gap-4">
+
+                <!-- Theme Toggle Button -->
+                <!-- Clickable button that lets users switch between light and dark modes -->
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <div class="auth-buttons flex gap-4">
+                    <a href="#" class="btn btn-outline nav-login">Login</a>
+                    <a href="#" class="btn btn-primary nav-cta">Get Started</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Mobile Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!--  Mobile Nav Overlay Backdrop -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero section-padding">
+            <div class="hero-bg">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content text-center">
+                    <h1 class="hero-title">Task Management Makes Everything Faster <span>TaskFlow</span></h1>
+                    <p class="hero-subtitle">TaskFlow is the ultimate productivity platform for teams of all sizes. Seamlessly manage projects, track progress, and collaborate effortlessly—all in one beautiful workspace.</p>
+                    <div class="hero-cta flex justify-center gap-4">
+                        <a href="#pricing" class="btn btn-primary btn-lg">Get Started Free</a>
+                        <a href="#features" class="btn btn-outline btn-lg">Watch Demo</a>
+                    </div>
+                </div>
+                <div class="hero-illustration glass">
+                    <div class="mockup-header flex items-center">
+                        <div class="mockup-dots flex gap-2">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-url">TaskFlow - Dashboard</div>
+                    </div>
+                    <div class="mockup-body flex">
+
+                        <!-- Sidebar -->
+        <div class="mockup-sidebar">
+            <h4 class="sidebar-title">Dashboard</h4>
+
+            <div class="sidebar-item active"> Overview</div>
+            <div class="sidebar-item">Tasks</div>
+            <div class="sidebar-item">Calendar</div>
+            <div class="sidebar-item">Team</div>
+            <div class="sidebar-item">Settings</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="mockup-main">
+
+            <!-- Top Cards -->
+            <div class="mockup-top-cards">
+
+                <div class="m-card">
+                    <h5>Projects</h5>
+                    <h2>12</h2>
+                    <p>Active Projects</p>
+                </div>
+
+                <div class="m-card">
+                    <h5>Completed</h5>
+                    <h2>78%</h2>
+                    <p>This Month</p>
+                </div>
+
+                <div class="m-card">
+                    <h5>Team</h5>
+                    <h2>8</h2>
+                    <p>Members</p>
+                </div>
+
+            </div>
+
+            <!-- Task List -->
+            <div class="task-section">
+                <h4>Today's Tasks</h4>
+                <div class="task">
+                    <span></span>
+                    <p>Design Landing Page</p>
+                </div>
+                <div class="task">
+                    <span></span>
+                    <p>Client Meeting - 2 PM</p>
+                </div>
+                <div class="task">
+                    <span></span>
+                    <p>Deploy Website</p>
+                </div>
+                <div class="task">
+                    <span></span>
+                    <p>Review Analytics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                <div class="hero-stats grid gap-6">
+                    <div class="stat-card glass text-center">
+                        <h3 class="stat-number" data-target="12000">0</h3>
+                        <p class="stat-label">Active Users</p>
+                    </div>
+                    <div class="stat-card glass text-center">
+                        <h3 class="stat-number" data-target="99.9" data-suffix="%">0</h3>
+                        <p class="stat-label">Uptime</p>
+                    </div>
+                    <div class="stat-card glass text-center">
+                        <h3 class="stat-number" data-target="40" data-suffix="%">0</h3>
+                        <p class="stat-label">Time Saved</p>
+                    </div>
+                </div>
+                <div class="trusted-by text-center">
+                    <p class="text-muted">Trusted by innovative teams worldwide</p> 
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features section-padding bg-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Things makes tasks work faster</h2>
+                    <p class="text-secondary">Powerful features designed to help teams to manage their tasks, avoid missing deadlines, and deliver results.</p>
+                </div>
+                <div class="features-grid grid gap-6" id="features-grid">
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                        <h3 class="feature-title">Task Management</h3>
+                        <p class="feature-desc">Structure and track tasks with customizable boards, lists, and calendar views.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3 class="feature-title">Real-time Collaboration</h3>
+                        <p class="feature-desc">Co-author documents, comment on tasks, and share feedback instantly with your team.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <h3 class="feature-title">Analytics Dashboard</h3>
+                        <p class="feature-desc">Gain insights into team velocity, resource allocation, and project health with real-time charts.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <h3 class="feature-title">AI Automation</h3>
+                        <p class="feature-desc">Automate repetitive tasks and handoffs with natural language rules and pre-built triggers.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                        </div>
+                        <h3 class="feature-title">Cloud Sync</h3>
+                        <p class="feature-desc">Work from anywhere. Your tasks and files are securely synced across all devices in real-time.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </div>
+                        <h3 class="feature-title">Enterprise Security</h3>
+                        <p class="feature-desc">Rest easy with SOC2 compliance, data encryption at rest and in transit, and advanced SSO.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Why Us Section -->
+        <section class="why-us section-padding">
+            <div class="container grid gap-8 items-center" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="why-content">
+                    <h2>Why teams choose TaskFlow</h2>
+                    <p class="text-secondary" style="margin-bottom: 2rem;">We built TaskFlow to be the most performant, customizable, and intelligent work management platform.</p>
+                    <div class="advantages grid gap-4">
+                        <div class="adv-item flex items-center gap-4">
+                            <div class="adv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                            <div style="flex:1">
+                                <h4>Lightning Fast</h4>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="98%"></div></div>
+                            </div>
+                        </div>
+                        <div class="adv-item flex items-center gap-4">
+                            <div class="adv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+                            <div style="flex:1">
+                                <h4>Deep Customization</h4>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="85%"></div></div>
+                            </div>
+                        </div>
+                        <div class="adv-item flex items-center gap-4">
+                            <div class="adv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+                            <div style="flex:1">
+                                <h4>Seamless Integrations</h4>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="92%"></div></div>
+                            </div>
+                        </div>
+                        <div class="adv-item flex items-center gap-4">
+                            <div class="adv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                            <div style="flex:1">
+                                <h4>AI-Powered</h4>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" data-width="78%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-illustration glass" style="padding:2rem; border-radius:var(--radius-lg);">
+                    <div class="timeline-container">
+                        <div class="t-line"></div>
+                        <div class="t-item">
+                            <div class="t-dot t-active"></div>
+                            <div class="t-content glass">Backlog <span class="t-time text-muted">2h ago</span></div>
+                        </div>
+                        <div class="t-item">
+                            <div class="t-dot t-active"></div>
+                            <div class="t-content glass">In Progress <span class="t-time text-muted">1h ago</span></div>
+                        </div>
+                        <div class="t-item">
+                            <div class="t-dot t-active"></div>
+                            <div class="t-content glass">QA Passed <span class="t-time text-muted">30m ago</span></div>
+                        </div>
+                        <div class="t-item">
+                            <div class="t-dot"></div>
+                            <div class="t-content glass opacity-50">Released <span class="t-time text-muted">Pending</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing section-padding bg-alt">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Upgrade your plan</h2>
+                    <p class="text-secondary">Start for free, then grow with us. No hidden fees or surprises.</p>
+                </div>
+                <div class="pricing-grid grid gap-6">
+                    <div class="pricing-card glass">
+                        <h3 class="pricing-tier">Starter</h3>
+                        <div class="pricing-price">$0<span>/mo</span></div>
+                        <p class="text-secondary pricing-desc">Perfect for individuals and small teams getting started.</p>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 5 users</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic boards & lists</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> 5GB storage</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Community support</li>
+                        </ul>
+                        <!-- Plan CTA Button -->
+                        <button class="btn btn-outline w-100 mt-4">Get Started</button>
+                    </div>
+                    <div class="pricing-card glass popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3 class="pricing-tier">Professional</h3>
+                        <div class="pricing-price">$15<span>/user/mo</span></div>
+                        <p class="text-secondary pricing-desc">For growing teams that need more power and customization.</p>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited users</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced timelines</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom fields</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> AI automations</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> 100GB storage</li>
+                        </ul>
+                        <!--  Plan CTA Button -->
+                        <button class="btn btn-primary w-100 mt-4">Start 14-day Free Trial</button>
+                    </div>
+                    <div class="pricing-card glass">
+                        <h3 class="pricing-tier">Enterprise</h3>
+                        <div class="pricing-price">Custom</div>
+                        <p class="text-secondary pricing-desc">For large organizations with complex needs and strict security.</p>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited everything</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> SAML SSO</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced security</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Dedicated support</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom SLAs</li>
+                        </ul>
+                        <!--  Plan CTA Button -->
+                        <button class="btn btn-outline w-100 mt-4">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="container grid gap-8" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start;">
+                <div class="contact-info">
+                    <h2>Get in touch</h2>
+                    <p class="text-secondary mb-6">Have a question or want to see a custom demo? Fill out the form and our team will get back to you within 24 hours.</p>
+                    
+                    <div class="flex gap-4 mb-4 items-center">
+                        <div class="contact-icon bg-alt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                        <div>
+                            <h4 style="margin-bottom:0.1rem; font-size:1rem;">Email</h4>
+                            <p class="text-muted"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 items-center">
+                        <div class="contact-icon bg-alt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                        <div>
+                            <h4 style="margin-bottom:0.1rem; font-size:1rem;">Office</h4>
+                            <p class="text-muted">INDIA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container glass" style="padding:2.5rem; border-radius:var(--radius-lg);">
+
+                    <!-- Contact Form -->
+                    <form id="contact-form" class="flex flex-column gap-4" novalidate>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Name" required minlength="3">
+                            <div class="error-msg" id="name-error">Please enter at least 3 characters.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="[EMAIL_ADDRESS]" required>
+                            <div class="error-msg" id="email-error">Please enter a valid email address.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" rows="4" placeholder="How can we help?" required minlength="10"></textarea>
+                            <div class="error-msg" id="message-error">Please enter at least 10 characters.</div>
+                        </div>
+
+                        <!-- Form Submit Button -->
+                        <button type="submit" class="btn btn-primary w-100" id="submit-btn">Send Message</button>
+                        <div id="form-success" class="form-success" style="display:none;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>Message sent successfully! We'll be in touch soon.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-alt">
+        <div class="container">
+            <div class="footer-grid grid gap-8" style="grid-template-columns: 2fr 1fr 1fr 1fr; padding-top: 3rem;padding-bottom: 3rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem;">
+                <div class="footer-brand">
+                    <a href="#home" class="logo flex items-center gap-2 mb-4" aria-label="TaskFlow Home">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="10" width="12" height="20" rx="4" fill="var(--primary)"/>
+                            <rect x="18" y="2" width="12" height="28" rx="4" fill="var(--accent)"/>
+                            <rect x="2" y="2" width="12" height="6" rx="3" fill="var(--text-muted)"/>
+                        </svg>
+                        <span class="logo-text">TaskFlow</span>
+                    </a>
+                    <p class="text-secondary mb-4">The productivity platform for high-performing teams.</p>
+
+                    <!-- Newsletter Form -->
+                    <form class="newsletter-form flex gap-2">
+                        <input type="email" placeholder="Subscribe to newsletter" class="form-control" required style="padding: 0.5rem 1rem;">
+                        <!-- Newsletter Submit Button -->
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom:1.5rem; font-size:1rem;">Product</h4>
+                    <ul class="flex flex-column gap-2 text-secondary">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom:1.5rem; font-size:1rem;">Company</h4>
+                    <ul class="flex flex-column gap-2 text-secondary">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom:1.5rem; font-size:1rem;">Legal</h4>
+                    <ul class="flex flex-column gap-2 text-secondary">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom flex justify-between items-center text-muted text-sm">
+                <p>&copy; 2026 TaskFlow Inc. All rights reserved.</p>
+                <div class="social-icons flex gap-4">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                    <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back To Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,958 @@
+/* ============================================================
+   TaskFlow — Responsive Stylesheet
+   Mobile-First Approach
+
+   Breakpoints:
+     Mobile  : Below 768px     (smartphones)
+     Tablet  : 768px – 1199px  (tablets & small laptops)
+     Desktop : 1200px and above (laptops & desktops)
+   ============================================================ */
+
+/* ===============================
+   Base Responsive Resets
+   Applies to ALL screen sizes.
+   Prevents overflow and makes
+   images/media always fluid.
+================================ */
+
+/* Prevent horizontal scroll on every device */
+html {
+  overflow-x: hidden;
+}
+
+/* All images and media scale inside their container */
+img,
+video,
+iframe {
+  max-width: 100%;  /* Never wider than the container */
+  height: auto;     /* Keeps the correct aspect ratio */
+}
+
+/* ===============================
+   Desktop Devices (1200px+)
+   Uses full multi-column layout.
+   Full navigation menu displayed.
+   Content centered with max-width.
+================================ */
+@media screen and (min-width: 1200px) {
+
+  /* Root layout container max-width on large desktop */
+  :root {
+    --max-width: 1200px;    /* Maximum container width */
+    --header-height: 80px;  /* Full-height header on desktop */
+  }
+
+  /* Always show the horizontal desktop navigation */
+  .nav-links {
+    position: static;           /* Normal document flow */
+    width: auto;
+    background: transparent;    /* No background needed */
+    flex-direction: row;        /* Links flow left-to-right */
+    padding: 0;
+    box-shadow: none;
+    clip-path: none !important; /* Override any mobile clip-path */
+    visibility: visible !important; /* Always visible */
+  }
+
+  /* Restore horizontal layout for nav list on desktop */
+  .nav-links ul {
+    flex-direction: row;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  /* Show Login + Get Started buttons on desktop */
+  .auth-buttons {
+    display: flex;
+  }
+
+  /* Hamburger icon hidden on desktop */
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  /* Three-column feature card grid on desktop */
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Three-column pricing card grid on desktop */
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+
+  /* Three-column blog post grid on desktop */
+  .blog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Four-column footer layout on desktop */
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Three-column hero stats row on desktop */
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ===============================
+   Large Desktop Fine-Tuning
+   (max-width: 1280px)
+   Adjusts container width and
+   hero title for wide screens.
+================================ */
+@media screen and (max-width: 1280px) {
+
+  :root {
+    --max-width: 1100px; /* Slightly narrower layout container */
+  }
+
+  /* Responsive scaling for the hero headline */
+  .hero-title {
+    font-size: clamp(2.25rem, 4.5vw, 4rem); /* min / vw / max */
+  }
+
+  /* Slightly less scale on the popular pricing card */
+  .pricing-card.popular {
+    transform: scale(1.03);
+  }
+
+  .pricing-card.popular:hover {
+    transform: scale(1.03) translateY(-8px); /* Hover lift + scale */
+  }
+}
+
+/* ===============================
+   Small Desktop Fine-Tuning
+   (max-width: 1199px)
+   Tightens spacing for narrower
+   desktop and large tablet widths.
+================================ */
+@media screen and (max-width: 1199px) {
+
+  :root {
+    --max-width: 960px;    /* Narrower layout container */
+    --header-height: 72px; /* Slightly reduced header */
+  }
+
+  /* Reduce section top/bottom padding */
+  .section-padding {
+    padding: 5rem 0;
+  }
+
+  /* Keep hero content below the fixed header */
+  .hero {
+    padding-top: calc(var(--header-height) + 3rem);
+    padding-bottom: 3rem;
+  }
+
+  /* Scale hero title for this range */
+  .hero-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  /* Narrow the sidebar in the hero mockup */
+  .mockup-sidebar {
+    width: 160px;
+    padding: 0.8rem;
+  }
+
+  .mockup-body {
+    height: auto;
+    min-height: 320px;
+  }
+  
+  .sidebar-item {
+    font-size: 13px;
+    padding: 10px;
+  }
+  
+  .m-card {
+    padding: 14px;
+  }
+  
+  .m-card h2 { 
+    font-size: 24px; 
+  }
+
+  /* Three-column stats at this range */
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  /* Auto-fit grids with 260px minimum card width */
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  /* Auto-fit pricing with 280px minimum card width */
+  .pricing-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .pricing-card.popular {
+    transform: scale(1.02);
+  }
+
+  .pricing-card.popular:hover {
+    transform: scale(1.02) translateY(-8px);
+  }
+
+  /* Four-column footer compressed slightly */
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ===============================
+   Tablet Devices (768px-1199px)
+   Uses two-column layout for cards.
+   Navigation kept simple and aligned.
+   Spacing and font sizes adjusted.
+================================ */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+
+  :root {
+    --header-height: 68px; /* Tablet-sized header */
+  }
+
+  /* Comfortable side padding on tablet */
+  .container {
+    padding: 0 2rem;
+  }
+
+  /* Moderate section spacing on tablet */
+  .section-padding {
+    padding: 4.5rem 0;
+  }
+
+  /* Slightly smaller section headings on tablet */
+  .section-header h2 {
+    font-size: 2.25rem;
+  }
+
+  /* Hero CTA buttons remain side-by-side on tablet */
+  .hero-cta {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  /* Buttons auto-width on tablet (not forced full-width) */
+  .hero-cta .btn {
+    width: auto;
+  }
+
+  /* Three stats comfortably fit across tablet width */
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Show the sidebar in the hero mockup on tablet */
+  .mockup-sidebar {
+    display: flex;
+    width: 140px;
+    padding: 0.75rem;
+  }
+  
+  .sidebar-title {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  
+  .sidebar-item {
+    font-size: 12px;
+    padding: 8px;
+    margin-bottom: 5px;
+  }
+  
+  .mockup-top-cards {
+    gap: 10px;
+  }
+  
+  .m-card {
+    padding: 12px;
+  }
+  
+  .m-card h2 {
+    font-size: 22px;
+  }
+  
+  .task-section {
+    padding: 15px;
+  }
+
+  /* Two-column feature cards on tablet */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 cards per row */
+    gap: 1.25rem;
+  }
+
+  /* Two-column blog posts on tablet */
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 posts per row */
+    gap: 1.25rem;
+  }
+
+  /* Two-column pricing cards on tablet */
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 cards per row */
+    gap: 1.25rem;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Remove desktop scale from popular card in 2-col layout */
+  .pricing-card.popular {
+    transform: none;
+  }
+
+  .pricing-card.popular:hover {
+    transform: translateY(-8px); /* Only lift, no scale */
+  }
+
+  /* Two-column Why Us section on tablet (text + visual) */
+  .why-us .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Two-column contact layout on tablet (info + form) */
+  .contact .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Testimonial text size for tablet */
+  .testimonial-text {
+    font-size: 1.3rem;
+  }
+
+  /* Two-column footer on tablet */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Footer brand spans full width across both columns */
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===============================
+   Mobile Devices (Below 768px)
+   Converts layout to single column.
+   Shows hamburger navigation menu.
+   Full-width buttons for easy tap.
+   Prevents horizontal scrolling.
+================================ */
+@media screen and (max-width: 767px) {
+
+  :root {
+    --header-height: 64px; /* Compact header on mobile */
+  }
+
+  /* Tighter horizontal padding on mobile */
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  /* Reduce vertical spacing between sections */
+  .section-padding {
+    padding: 4rem 0;
+  }
+
+  /* ── Navigation: Mobile Hamburger Menu (top-right glass panel) ── */
+
+  /* Small compact panel anchored to the top-right corner */
+  .nav-links {
+    position: fixed;                     /* Floats above page content */
+    top: calc(var(--header-height) + 8px); /* Just below the header with a small gap */
+    right: 1rem;                         /* Anchored to the right edge */
+    left: auto;                          /* Override any left:0 from desktop */
+    width: 13rem;                        /* Compact 208px panel width */
+    background: var(--card-bg);          /* Glass panel background */
+    backdrop-filter: blur(16px);         /* Frosted glass blur */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border); /* Subtle glass border */
+    border-radius: 1rem;                 /* Rounded corners */
+    flex-direction: column;              /* Stack items vertically */
+    padding: 1.25rem;                    /* Inner padding */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 120;                        /* Above overlay (110) */
+    /* Scale + opacity animation — origin from top-right corner */
+    transform-origin: top right;
+    transform: scale(0.92) translateY(-8px); /* Collapsed state */
+    opacity: 0;                          /* Invisible when closed */
+    pointer-events: none;                /* No interaction when closed */
+    visibility: hidden;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 250ms ease,
+                visibility 0ms 300ms;    /* Delay visibility-hidden until after fade */
+  }
+
+  /* When hamburger is clicked — JS adds .active to reveal the panel */
+  .nav-links.active {
+    transform: scale(1) translateY(0);   /* Full size, no offset */
+    opacity: 1;                          /* Fully visible */
+    pointer-events: auto;                /* Interactions enabled */
+    visibility: visible;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 250ms ease,
+                visibility 0ms 0ms;      /* Instantly visible when opening */
+  }
+
+  /* Stack navigation links vertically inside the panel */
+  .nav-links ul {
+    flex-direction: column; /* Vertical stacking */
+    width: 100%;
+    text-align: left;       /* Left-aligned text inside the panel */
+    gap: 0;                 /* Spacing handled by link padding */
+  }
+
+  /* ── Individual Nav Link — slide-in + teal hover accent ── */
+  .nav-link {
+    font-size: 1rem;               /* Readable base size */
+    letter-spacing: 0.04em;        /* Slightly spaced letters */
+    padding: 0.75rem 1rem;         /* Comfortable tap target */
+    border-radius: 0.75rem;        /* Rounded pill shape */
+    display: block;                /* Full-width tap target */
+    border: 1px solid transparent; /* Border ready for hover reveal */
+    color: var(--text-primary);
+    /* Slide-in from right + fade — default closed state */
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 250ms ease,
+                transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 200ms ease,
+                color 200ms ease,
+                padding-left 200ms ease,
+                border-color 200ms ease;
+  }
+
+  /* When menu opens — animate each link in with staggered delays */
+  .nav-links.active .nav-link {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Staggered entrance — each link delays 50ms more than the previous */
+  .nav-links.active li:nth-child(1) .nav-link { transition-delay: 50ms; }
+  .nav-links.active li:nth-child(2) .nav-link { transition-delay: 100ms; }
+  .nav-links.active li:nth-child(3) .nav-link { transition-delay: 150ms; }
+  .nav-links.active li:nth-child(4) .nav-link { transition-delay: 200ms; }
+
+  /* When menu closes — reset delays to 0 for instant disappear */
+  .nav-links:not(.active) .nav-link {
+    transition-delay: 0ms;
+  }
+
+  /* Teal hover accent — background tint, text colour, left indent, border */
+  .nav-link:hover {
+    background: rgba(196, 241, 225, 0.1);  /* Soft teal background tint */
+    color: #c4f1e1;                        /* Teal text */
+    padding-left: 1.5rem;                  /* Slide-right indent on hover */
+    border-color: rgba(196, 241, 225, 0.2); /* Subtle teal border */
+  }
+
+  /* Mobile auth buttons row — hidden in compact panel design */
+  .mobile-nav-auth {
+    display: none; /* Not shown in the compact corner panel */
+  }
+
+  /* Hide the desktop Login + Get Started buttons in the header bar */
+  .auth-buttons {
+    display: none;
+  }
+
+  /* ── Hamburger Toggle Button ── */
+
+  /* Show the hamburger button on mobile */
+  .mobile-menu-toggle {
+    display: flex;            /* Visible on mobile */
+    flex-direction: column;   /* Stack the three line spans */
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;          /* Pointer cursor for better UX */
+    z-index: 1001;            /* Above nav overlay and panel */
+    padding: 0;
+  }
+
+  /* The three horizontal bars of the hamburger icon */
+  .mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;                          /* Thin bar lines */
+    background-color: var(--text-primary);
+    transition: all 0.3s ease;           /* Smooth X-close animation */
+    border-radius: 2px;
+  }
+
+  /* Rotate top bar into the top arm of the X */
+  .mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  /* Fade out the middle bar when menu is open */
+  .mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  /* Rotate bottom bar into the bottom arm of the X */
+  .mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* ── Mobile Nav Overlay Backdrop ── */
+  /* Smooth-fade dark layer behind the compact nav panel */
+  .nav-overlay {
+    position: fixed;               /* Covers the entire viewport */
+    inset: 0;                      /* top/right/bottom/left all 0 */
+    background: rgba(0, 0, 0, 0.4); /* 40% dark backdrop */
+    z-index: 110;                  /* Below nav panel (120), above content */
+    cursor: pointer;               /* Tapping backdrop closes the menu */
+    /* Fade transition instead of display toggle */
+    opacity: 0;
+    pointer-events: none;          /* No interaction when hidden */
+    transition: opacity 300ms ease;
+  }
+
+  /* JS adds .active — backdrop fades in smoothly */
+  .nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;          /* Interaction enabled when visible */
+  }
+
+  /* ── Hero Section ── */
+
+  /* Push hero below the fixed header */
+  .hero {
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 2.5rem;
+    min-height: auto;   /* No forced full-screen height on mobile */
+  }
+
+  /* Flexible hero headline sizing */
+  .hero-title {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    margin-bottom: 1rem;
+  }
+
+  /* Full-width subtitle on mobile */
+  .hero-subtitle {
+    font-size: 1rem;
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  /* ── Hero CTA Buttons: Full-Width on Mobile ── */
+  /* Stack buttons vertically and stretch to full width */
+  .hero-cta {
+    flex-direction: column; /* Stack vertically */
+    align-items: stretch;   /* Full-width stretch */
+    gap: 0.75rem;
+  }
+
+  .hero-cta .btn {
+    width: 100%;            /* Full-width tap target */
+    justify-content: center;
+  }
+
+  /* ── Hero Illustration (Mockup) ── */
+  .hero-illustration {
+    margin: 2.5rem auto;
+    max-width: 100%;        /* Never overflows container */
+    border-radius: var(--radius-md);
+  }
+
+  /* Hide sidebar in mockup - saves vertical space on mobile */
+  .mockup-sidebar {
+    display: none;
+  }
+
+  .mockup-body {
+    height: auto;
+  }
+
+  .mockup-main {
+    padding: 1rem;
+  }
+
+  /* 2-column layout inside mockup dashboard for mobile */
+  .mockup-top-cards {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 1rem;
+    gap: 10px;
+  }
+
+  .m-card {
+    height: auto;
+    padding: 12px;
+  }
+  
+  .m-card h2 { font-size: 20px; }
+  .m-card h5 { font-size: 11px; margin-bottom: 4px; }
+  .m-card p { font-size: 11px; margin-top: 4px; }
+
+  .task-section { padding: 12px; }
+  .task-section h4 { margin-bottom: 10px; font-size: 15px; }
+  .task { padding: 8px 0; gap: 8px; }
+  .task p { font-size: 13px; }
+
+  /* ── Hero Stats: Two Columns on Mobile ── */
+  /* Two stats side-by-side at mobile width */
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    max-width: 100%;
+  }
+
+  .stat-card {
+    padding: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+
+  /* ── Trusted Logos ── */
+  .trusted-logos {
+    gap: 1.5rem;
+    flex-wrap: wrap;         /* Wrap logos to next row if needed */
+    justify-content: center;
+  }
+
+  .t-logo {
+    width: 72px;
+    height: 22px;
+  }
+
+  /* ── Section Headers ── */
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  /* ── Features Grid: Single Column on Mobile ── */
+  /* One feature card per row on mobile */
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .feature-card {
+    padding: 1.75rem;
+  }
+
+  /* ── Why Us Section: Single Column on Mobile ── */
+  /* Stack text and visual element vertically */
+  .why-us .container {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .why-content h2 {
+    font-size: 1.75rem;
+  }
+
+  /* ── Pricing Grid: Single Column on Mobile ── */
+  /* One pricing card per row on mobile */
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Remove desktop scale from popular card */
+  .pricing-card.popular {
+    transform: none;
+    order: -1; /* Show popular card first on mobile */
+  }
+
+  .pricing-card.popular:hover {
+    transform: translateY(-8px);
+  }
+
+  /* ── Testimonials ── */
+  .testimonial-text {
+    font-size: 1.2rem;
+  }
+
+  .testimonial-slide {
+    padding: 0 0.5rem;
+  }
+
+  /* ── Blog Grid: Single Column on Mobile ── */
+  /* One blog post per row on mobile */
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stack blog header title and View All link vertically */
+  .section-header.flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  /* Hide the View All Posts button on mobile */
+  .hide-on-mobile {
+    display: none;
+  }
+
+  /* ── Contact Section: Single Column on Mobile ── */
+  /* Stack contact info and form vertically */
+  .contact .container {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Full-width submit button on mobile contact form */
+  .contact-form-container .btn,
+  .contact-form-container .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Footer Grid: Two Columns on Mobile ── */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Footer brand spans across both columns */
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  /* Newsletter input and button wrap if needed */
+  .newsletter-form {
+    flex-wrap: wrap;
+  }
+
+  .newsletter-form .form-control {
+    flex: 1 1 180px; /* Grows/shrinks with 180px minimum */
+    min-width: 0;    /* Prevents input from causing overflow */
+  }
+
+  /* ── Footer Bottom: Stacked on Mobile ── */
+  /* Stack copyright and social icons vertically */
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+/* ===============================
+   Small Mobile (max-width: 480px)
+   Extra adjustments for phones
+   smaller than standard smartphones.
+================================ */
+@media screen and (max-width: 480px) {
+
+  :root {
+    --header-height: 60px; /* Extra-compact header */
+  }
+
+  /* Minimal section spacing on small phones */
+  .section-padding {
+    padding: 3rem 0;
+  }
+
+  .container {
+    padding: 0 1rem; /* Very tight side margins */
+  }
+
+  /* Reduce button size on small phones */
+  .btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 2rem;
+  }
+
+  /* Narrow title range for small phones */
+  .hero-title {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  /* ── Hero Stats: Single Column on Very Small Phones ── */
+  .hero-stats {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  /* Compact mockup on small phones */
+  .mockup-body {
+    height: auto;
+  }
+
+  /* One-column dashboard inside small mockup */
+  .mockup-top-cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .m-card {
+    height: auto;
+    padding: 12px;
+    text-align: center;
+  }
+
+  /* Smaller section headings on compact phones */
+  .section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Feature cards already single column - tighten padding */
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  /* Pricing cards fill full width on small phones */
+  .pricing-grid {
+    max-width: 100%;
+  }
+
+  .pricing-price {
+    font-size: 2.25rem;
+  }
+
+  .pricing-card {
+    padding: 1.75rem;
+  }
+
+  /* Compact testimonial quote text */
+  .testimonial-text {
+    font-size: 1.05rem;
+  }
+
+  .testimonial-slider-container {
+    max-width: 100%;
+  }
+
+  /* Reduce contact form container padding */
+  .contact-form-container {
+    padding: 1.5rem !important;
+  }
+
+  /* ── Footer: Single Column on Very Small Phones ── */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Reset brand grid span in single-column footer */
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  /* Compact back-to-top button */
+  .back-to-top {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===============================
+   Extra-Small Mobile (max-width: 360px)
+   Micro-adjustments for compact
+   and older smartphone models.
+================================ */
+@media screen and (max-width: 360px) {
+
+  /* Minimum comfortable title size */
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  /* Compact CTA buttons for tiny screens */
+  .hero-cta .btn {
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+
+  /* Minimal section heading */
+  .section-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .pricing-price {
+    font-size: 1.9rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+  }
+
+  /* Slightly smaller logo text on tiny screens */
+  .logo-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===============================
+   Landscape Mobile Helper
+   (height <= 500px + landscape)
+   Fixes layout when phone is
+   rotated sideways in landscape.
+================================ */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+  /* Remove forced full-screen height in landscape */
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 1.5rem;
+  }
+
+  /* Hide the large mockup - not enough vertical room in landscape */
+  .hero-illustration {
+    display: none;
+  }
+}
