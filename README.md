@@ -6,55 +6,35 @@ TaskFlow is a production-ready, modern SaaS landing page built to demonstrate hi
 ## Folder Structure
 ```
 frontend-task/
-├── index.html          # Main HTML entry point
+├── index.html
 ├── css/
-│   ├── style.css       # Core styles, variables, and components
-│   └── responsive.css  # Media queries and responsive adjustments
+│   ├── style.css
+│   └── responsive.css
 ├── js/
-│   └── app.js          # Interactive logic and API integrations
-├── images/             # Image assets (if any)
-├── README.md           # Project documentation
-└── .gitignore          # Git ignore file
+│   └── app.js
+├── images/
+├── README.md
+└── .gitignore
 ```
 
 ## Features
-- **Modern UI**: Clean typography, smooth animations, soft shadows, and glassmorphism.
-- **Responsive Design**: Mobile-first approach using Flexbox and CSS Grid.
-- **Dark Mode**: Toggleable dark theme persisting via localStorage.
-- **API Integration**: Fetches dynamic blog content using the JSONPlaceholder API.
-- **Form Validation**: Client-side validation for the contact form with custom error/success handling.
-- **Accessibility (a11y)**: Semantic HTML, ARIA labels, and proper keyboard navigation support.
-- **Performance Optimized**: No external libraries (except fonts), minimal reflows, and efficient DOM manipulation.
+- Modern UI
+- Responsive Design
+- Dark Mode
+- API Integration
+- Form Validation
+- Accessibility
+- Performance Optimized
 
 ## Technologies Used
-- HTML5 (Semantic)
-- CSS3 (Variables, Flexbox, Grid, Animations)
-- Vanilla JavaScript (ES6+)
+- HTML5
+- CSS3
+- JavaScript (ES6)
 
-## How to Run Locally
-1. Clone the repository or download the source code.
-2. Navigate to the `frontend-task` folder.
-3. Open `index.html` in any modern web browser.
-   - *Optional: Serve using a local server like VS Code's "Live Server" for the best experience.*
+## How to Run
+1. Open the project folder.
+2. Open `index.html` in your browser.
+3. Or use VS Code Live Server.
 
-## Deployment Steps
-1. Push the code to a Git repository (e.g., GitHub, GitLab).
-2. Connect the repository to a hosting provider like Vercel, Netlify, or GitHub Pages.
-3. Set the build directory to the root of `frontend-task` or deploy as a static site.
-
-## Git Commands Workflow
-```bash
-git init
-git add .
-git commit -m "Initial layout setup"
-git commit -m "Responsive navbar completed"
-git commit -m "Hero section completed"
-git commit -m "Features section added"
-git commit -m "Pricing section added"
-git commit -m "API integration completed"
-git commit -m "Form validation implemented"
-git commit -m "Dark mode added"
-git commit -m "Accessibility improvements"
-git commit -m "Performance optimization"
-git commit -m "Final cleanup"
-```
+## Deployment
+Deploy using GitHub Pages, Netlify, or Vercel.
